@@ -962,13 +962,12 @@ window.downloadLogbook=()=>{
   let modal=$('mgSharePreview');
   if(!modal){
    modal=document.createElement('div');modal.id='mgSharePreview';
-   modal.innerHTML='<div class="mg-preview-panel"><div class="mg-preview-head"><strong id="mgPreviewTitle"></strong><button type="button" id="mgPreviewClose">✕</button></div><div id="mgPreviewDocument" class="mg-preview-document"></div><div class="mg-preview-actions"><button type="button" id="mgPreviewPrint">Imprimer</button><button type="button" id="mgPreviewPdf">Enregistrer en PDF</button><button type="button" id="mgPreviewSms">Partager par SMS</button></div></div>';
+   modal.innerHTML='<div class="mg-preview-panel"><div class="mg-preview-head"><strong id="mgPreviewTitle"></strong><button type="button" id="mgPreviewClose">✕</button></div><div id="mgPreviewDocument" class="mg-preview-document"></div><div class="mg-preview-actions"><button type="button" id="mgPreviewPrint">Imprimer</button><button type="button" id="mgPreviewPdf">Télécharger le PDF</button></div></div>';
    document.body.appendChild(modal);
    $('mgPreviewClose').onclick=()=>modal.remove();
    modal.addEventListener('click',e=>{if(e.target===modal)modal.remove()});
    $('mgPreviewPrint').onclick=()=>window.print();
    $('mgPreviewPdf').onclick=()=>window.print();
-   $('mgPreviewSms').onclick=()=>{location.href='sms:?body='+encodeURIComponent(modal.dataset.sms||'')};
   }
   $('mgPreviewTitle').textContent=title;$('mgPreviewDocument').innerHTML=html;modal.dataset.sms=sms;
  }
